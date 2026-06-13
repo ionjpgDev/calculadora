@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Rotación de Imagen</title>
+
+<style>
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+canvas{
+    border:1px solid black;
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="canvas" width="900" height="600"></canvas>
+
+<script>
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+const imagen =
+    new Image();
+
+imagen.src =
+    "cara.png"; 
+
+let angulo = 0;
+
+function dibujarEjes(){
+
+    ctx.strokeStyle = "#ccc";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        canvas.width/2,
+        0
+    );
+
+    ctx.lineTo(
+        canvas.width/2,
+        canvas.height
+    );
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        0,
+        canvas.height/2
+    );
+
+    ctx.lineTo(
+        canvas.width,
+        canvas.height/2
+    );
+
+    ctx.stroke();
+}
+
+function crearMatrizRotacion(grados){
+
+    const rad =
+        grados *
+        Math.PI /
+        180;
+
+    return [
+
+        [
+            Math.cos(rad),
+            -Math.sin(rad)
+        ],
+
+        [
+            Math.sin(rad),
+            Math.cos(rad)
+        ]
+
+    ];
+}
+
+function transformarPunto(
+    x,
+    y,
+    matriz
+){
+
+    return {
+
+        x:
+            x * matriz[0][0] +
+            y * matriz[0][1],
+
+        y:
+            x * matriz[1][0] +
+            y * matriz[1][1]
+
+    };
+
+}
+
+function dibujarVerticesRotados(){
+
+    const matriz =
+        crearMatrizRotacion(
+            angulo
+        );
+
+    const w = 100;
+    const h = 100;
+
+    const vertices = [
+
+        {x:-w/2,y:-h/2},
+        {x:w/2,y:-h/2},
+        {x:w/2,y:h/2},
+        {x:-w/2,y:h/2}
+
+    ];
+
+    const rotados =
+        vertices.map(v =>
+            transformarPunto(
+                v.x,
+                v.y,
+                matriz
+            )
+        );
+
+    ctx.strokeStyle = "red";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        rotados[0].x + 450,
+        rotados[0].y + 300
+    );
+
+    for(let i=1;i<rotados.length;i++){
+
+        ctx.lineTo(
+            rotados[i].x + 450,
+            rotados[i].y + 300
+        );
+
+    }
+
+    ctx.closePath();
+
+    ctx.stroke();
+}
+
+function animar(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    dibujarEjes();
+
+    ctx.save();
+
+    ctx.translate(
+        450,
+        300
+    );
+
+    ctx.rotate(
+        angulo *
+        Math.PI /
+        180
+    );
+
+    ctx.drawImage(
+        imagen,
+        -50,
+        -50,
+        100,
+        100
+    );
+
+    ctx.restore();
+
+    dibujarVerticesRotados();
+
+    ctx.fillStyle =
+        "black";
+
+    ctx.font =
+        "18px Arial";
+
+    ctx.fillText(
+        "Rotación: " +
+        angulo.toFixed(0) +
+        "°",
+        20,
+        30
+    );
+
+    angulo += 1;
+
+    requestAnimationFrame(
+        animar
+    );
+}
+
+imagen.onload = () => {
+
+    animar();
+
+};
+
+</script>
+
+</body>
+</html>

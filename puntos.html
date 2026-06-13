@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <canvas id="canvas" width="800" height="600"> </canvas>
+    </body>
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+         const origen = {
+            x: 0,
+            y: 0,
+        };
+        const punto = {
+            x: 200,
+            y: 200,
+        };
+        const escala = 2;
+        const punto_escalado={
+            x:punto.x*escala,
+            y:punto.y*escala
+        }
+        ctx.beginPath();
+        ctx.arc(origen.x, origen.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(punto.x, punto.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(punto_escalado.x, punto_escalado.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        
+    </script>
+</html>

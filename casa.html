@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Casa Escalada</title>
+</head>
+<body>
+
+<canvas id="canvas"
+        width="800"
+        height="600"
+        style="border:1px solid black;">
+</canvas>
+
+<script>
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+const escala = 0.5;
+
+const casa = [
+    { x: 100, y: 300 },
+    { x: 100, y: 200 },
+    { x: 200, y: 200 },
+    { x: 200, y: 300 },
+    { x: 150, y: 150 }
+];
+
+function dibujarCasa(
+    puntos,
+    color
+){
+
+    ctx.strokeStyle = color;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        puntos[0].x,
+        puntos[0].y
+    );
+
+    ctx.lineTo(
+        puntos[1].x,
+        puntos[1].y
+    );
+
+    ctx.lineTo(
+        puntos[4].x,
+        puntos[4].y
+    );
+
+    ctx.lineTo(
+        puntos[2].x,
+        puntos[2].y
+    );
+
+    ctx.lineTo(
+        puntos[3].x,
+        puntos[3].y
+    );
+
+    ctx.closePath();
+
+    ctx.stroke();
+}
+
+const casaEscalada =
+    casa.map(p => ({
+        x: p.x * escala,
+        y: p.y * escala
+    }));
+
+dibujarCasa(casa, "blue");
+dibujarCasa(casaEscalada, "red");
+
+</script>
+
+</body>
+</html>
